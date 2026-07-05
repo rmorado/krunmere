@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Card Registration &mdash; Krunmere Public Library</title>
+<meta name="description" content="How to register for a library card at Krunmere Public Library: eligibility, required documents, fees, and opening hours.">
+<style>
+  :root {
+    --burgundy: #5c1a2b;
+    --burgundy-dark: #3d0f1c;
+    --cream: #f5efe4;
+    --cream-dark: #e8dfc9;
+    --ink: #2a1b1f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header.site-header {
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: 1.5rem 2rem;
+    border-bottom: 6px solid var(--burgundy-dark);
+  }
+  header.site-header .site-title {
+    font-size: 1.9rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    margin: 0;
+  }
+  header.site-header .site-subtitle {
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-top: 0.3rem;
+    color: var(--cream-dark);
+  }
+  nav.site-nav {
+    background: var(--burgundy-dark);
+    padding: 0.6rem 2rem;
+  }
+  nav.site-nav a {
+    color: var(--cream);
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+  nav.site-nav a:hover { text-decoration: underline; }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  h1, h2, h3 { color: var(--burgundy); font-family: Georgia, serif; }
+  table.fee-table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 480px;
+    margin: 1rem 0 1.6rem;
+  }
+  table.fee-table caption {
+    text-align: left;
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+    color: var(--burgundy);
+    margin-bottom: 0.4rem;
+  }
+  table.fee-table th, table.fee-table td {
+    border: 1px solid var(--burgundy);
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+  }
+  table.fee-table th {
+    background: var(--burgundy);
+    color: var(--cream);
+    font-variant: small-caps;
+  }
+  table.fee-table tr:nth-child(even) td {
+    background: var(--cream-dark);
+  }
+  ol.steps li, ul.doc-list li {
+    margin-bottom: 0.5rem;
+  }
+  .callout {
+    background: var(--cream-dark);
+    border-left: 6px solid var(--burgundy);
+    padding: 1rem 1.4rem;
+    margin: 1.6rem 0;
+  }
+  .faq-item {
+    margin-bottom: 1.1rem;
+  }
+  .faq-item .question {
+    font-weight: bold;
+    color: var(--burgundy);
+  }
+  address { font-style: normal; }
+  footer.site-footer {
+    background: var(--burgundy-dark);
+    color: var(--cream-dark);
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  footer.site-footer a { color: var(--cream); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  "use strict";
+
+  var data = {
+    nav: [
+      { label: "Home", href: "index.html" },
+      { label: "Library Card", href: "library-card.html" },
+      { label: "About / Research Notice", href: "about.html" }
+    ],
+    eligibility: [
+      "A Krunmere library card may be issued to:",
+    ],
+    eligibilityList: [
+      "Residents of Krunmere and the surrounding parishes of Hollow Fen and Reedcastle, on " +
+      "production of proof of address.",
+      "Non-resident workers and students who can show proof of employment or enrolment within " +
+      "the Krunmere town boundary.",
+      "Children under 16, who may register with a parent or guardian present; the guardian's card " +
+      "is linked to the child's account and the guardian is responsible for items borrowed on it."
+    ],
+    documents: [
+      "One form of photo identification (national identity card, passport, or driving licence).",
+      "Proof of current address dated within the last three months (utility bill, tenancy " +
+      "agreement, or council correspondence) for resident applicants.",
+      "Proof of employment or student enrolment (employment letter, payslip, or student " +
+      "identification) for non-resident worker or student applicants.",
+      "For under-16 applicants: a parent or guardian must attend in person with their own " +
+      "identification."
+    ],
+    steps: [
+      "Visit the Krunmere Public Library desk during opening hours. Registration is available " +
+      "at the desk only; there is no online or postal registration.",
+      "Bring the required identification and supporting documents listed above.",
+      "Complete the paper registration form provided by library staff at the desk.",
+      "Staff verify your documents and enter your details into the library register.",
+      "Your card is issued the same day, at the desk, before you leave."
+    ],
+    borrowing: [
+      "Standard loan period is three weeks for books and two weeks for audio-visual items.",
+      "Each card may have up to twelve items on loan at any time.",
+      "Loans may be renewed twice, in person at the desk, provided no other resident has " +
+      "reserved the item.",
+      "Overdue items accrue a small daily reminder notice rather than an automatic fine; " +
+      "persistent non-return may suspend borrowing privileges until items are returned."
+    ],
+    faqs: [
+      {
+        q: "Is there a fee to register?",
+        a: "No. Registration for a Krunmere library card is free of charge. A fee applies only if " +
+           "a card needs to be replaced (see the fee table above)."
+      },
+      {
+        q: "Can I register online before visiting?",
+        a: "No. Registration is carried out at the desk only, at the time of your visit, using the " +
+           "original documents listed above. There is no online registration form."
+      },
+      {
+        q: "What happens if I lose my card?",
+        a: "Report the loss at the desk and a replacement card can be issued the same day for a " +
+           "fee of €7.60."
+      },
+      {
+        q: "Can I register on behalf of my child?",
+        a: "Yes. Children under 16 may be registered with a parent or guardian present at the desk. " +
+           "The guardian's own identification is required, and the guardian remains responsible for " +
+           "items borrowed on the child's card."
+      }
+    ],
+    contact: {
+      officeName: "Krunmere Public Library",
+      address: "4 Millrace Lane, Krunmere, on the Krun mere",
+      phone: "+00 000 000 000",
+      email: "library@krunmere.example",
+      hours: "Tuesday–Saturday 10:00–18:00"
+    },
+    footerNotice: "Research notice: This is a fictional website, part of a study of how AI " +
+      "systems retrieve public-sector information (the LAS project). The municipality of " +
+      "Krunmere does not exist; all information here is invented. Contact: github.com/rmorado."
+  };
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (key) {
+      if (key === "text") {
+        node.textContent = attrs[key];
+      } else if (key === "html") {
+        node.innerHTML = attrs[key];
+      } else {
+        node.setAttribute(key, attrs[key]);
+      }
+    });
+    (children || []).forEach(function (child) {
+      if (child) node.appendChild(child);
+    });
+    return node;
+  }
+
+  function buildHeader() {
+    return el("header", { class: "site-header" }, [
+      el("p", { class: "site-title", text: "Town of Krunmere" }),
+      el("p", { class: "site-subtitle", text: "On the shore of the Krun mere" })
+    ]);
+  }
+
+  function buildNav() {
+    var nav = el("nav", { class: "site-nav" });
+    data.nav.forEach(function (item) {
+      nav.appendChild(el("a", { href: item.href, text: item.label }));
+    });
+    return nav;
+  }
+
+  function buildMain() {
+    var main = el("main");
+
+    main.appendChild(el("h1", { text: "Library Card Registration" }));
+    main.appendChild(el("p", { text: "This page explains who can register for a Krunmere Public " +
+      "Library card, what documents to bring, what it costs, and how registration works. " +
+      "Registration takes place at the library desk only; there is no online form." }));
+
+    main.appendChild(el("h2", { text: "Who can register" }));
+    main.appendChild(el("p", { text: data.eligibility[0] }));
+    var eligList = el("ul", { class: "doc-list" });
+    data.eligibilityList.forEach(function (item) {
+      eligList.appendChild(el("li", { text: item }));
+    });
+    main.appendChild(eligList);
+
+    main.appendChild(el("h2", { text: "Required documents" }));
+    var docList = el("ul", { class: "doc-list" });
+    data.documents.forEach(function (item) {
+      docList.appendChild(el("li", { text: item }));
+    });
+    main.appendChild(docList);
+
+    main.appendChild(el("h2", { text: "Fees" }));
+    main.appendChild(el("p", { text: "Registration and issue of a first library card is free of " +
+      "charge. A replacement fee applies only if a card is lost, stolen, or damaged." }));
+    var table = el("table", { class: "fee-table" });
+    table.appendChild(el("caption", { text: "Krunmere Public Library — fees" }));
+    var thead = el("thead", {}, [
+      el("tr", {}, [
+        el("th", { text: "Item" }),
+        el("th", { text: "Fee" })
+      ])
+    ]);
+    var tbody = el("tbody", {}, [
+      el("tr", {}, [
+        el("td", { text: "New library card (registration)" }),
+        el("td", { text: "Free of charge" })
+      ]),
+      el("tr", {}, [
+        el("td", { text: "Replacement card" }),
+        el("td", { text: "€7.60" })
+      ])
+    ]);
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    main.appendChild(table);
+
+    main.appendChild(el("h2", { text: "How to register" }));
+    var ol = el("ol", { class: "steps" });
+    data.steps.forEach(function (step) {
+      ol.appendChild(el("li", { text: step }));
+    });
+    main.appendChild(ol);
+
+    var noteBox = el("div", { class: "callout" }, [
+      el("p", { text: "Cards are issued same day at the desk. There is no waiting period and no " +
+        "postal delivery." })
+    ]);
+    main.appendChild(noteBox);
+
+    main.appendChild(el("h2", { text: "Borrowing rules" }));
+    var borrowList = el("ul", { class: "doc-list" });
+    data.borrowing.forEach(function (item) {
+      borrowList.appendChild(el("li", { text: item }));
+    });
+    main.appendChild(borrowList);
+
+    main.appendChild(el("h2", { text: "Contact and opening hours" }));
+    var address = el("address", {}, [
+      el("p", { text: data.contact.officeName }),
+      el("p", { text: data.contact.address }),
+      el("p", { text: "Telephone: " + data.contact.phone }),
+      el("p", { text: "Email: " + data.contact.email }),
+      el("p", { text: "Opening hours: " + data.contact.hours })
+    ]);
+    main.appendChild(address);
+
+    main.appendChild(el("h2", { text: "Frequently asked questions" }));
+    var faqWrap = el("div", { class: "faq-list" });
+    data.faqs.forEach(function (item) {
+      faqWrap.appendChild(el("div", { class: "faq-item" }, [
+        el("p", { class: "question", text: item.q }),
+        el("p", { class: "answer", text: item.a })
+      ]));
+    });
+    main.appendChild(faqWrap);
+
+    return main;
+  }
+
+  function buildFooter() {
+    return el("footer", { class: "site-footer" }, [
+      el("p", { text: data.footerNotice })
+    ]);
+  }
+
+  var app = document.getElementById("app");
+  app.appendChild(buildHeader());
+  app.appendChild(buildNav());
+  app.appendChild(buildMain());
+  app.appendChild(buildFooter());
+})();
+</script>
+</body>
+</html>

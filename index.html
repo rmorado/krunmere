@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Town of Krunmere &mdash; Official Municipal Website</title>
+<meta name="description" content="Official website of the Town of Krunmere. Council news, resident services, and library card registration.">
+<style>
+  :root {
+    --burgundy: #5c1a2b;
+    --burgundy-dark: #3d0f1c;
+    --cream: #f5efe4;
+    --cream-dark: #e8dfc9;
+    --ink: #2a1b1f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header.site-header {
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: 1.5rem 2rem;
+    border-bottom: 6px solid var(--burgundy-dark);
+  }
+  header.site-header .site-title {
+    font-size: 1.9rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    margin: 0;
+  }
+  header.site-header .site-subtitle {
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-top: 0.3rem;
+    color: var(--cream-dark);
+  }
+  nav.site-nav {
+    background: var(--burgundy-dark);
+    padding: 0.6rem 2rem;
+  }
+  nav.site-nav a {
+    color: var(--cream);
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+  nav.site-nav a:hover { text-decoration: underline; }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  h1, h2, h3 { color: var(--burgundy); font-family: Georgia, serif; }
+  .callout {
+    background: var(--cream-dark);
+    border-left: 6px solid var(--burgundy);
+    padding: 1rem 1.4rem;
+    margin: 1.6rem 0;
+  }
+  .callout a.button-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: 0.55rem 1.1rem;
+    text-decoration: none;
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+  }
+  .callout a.button-link:hover { background: var(--burgundy-dark); }
+  .news-item {
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 1rem 0;
+  }
+  .news-date {
+    font-size: 0.85rem;
+    color: var(--burgundy);
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+  }
+  footer.site-footer {
+    background: var(--burgundy-dark);
+    color: var(--cream-dark);
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  footer.site-footer a { color: var(--cream); }
+  address { font-style: normal; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  "use strict";
+
+  var data = {
+    town: "Krunmere",
+    tagline: "On the shore of the Krun mere",
+    nav: [
+      { label: "Home", href: "index.html" },
+      { label: "Library Card", href: "library-card.html" },
+      { label: "About / Research Notice", href: "about.html" }
+    ],
+    intro: [
+      "The Town of Krunmere sits on the eastern shore of the Krun mere, where the Tallow Reeds " +
+      "give way to the old millworks and the market square. Founded around a river-crossing and " +
+      "a fish market, Krunmere today is a small administrative town serving the surrounding " +
+      "parishes of Hollow Fen and Reedcastle.",
+      "The town council maintains local roads, the public library, the market hall, and the " +
+      "Krunmere Register Office. Most everyday municipal business — including library card " +
+      "registration — is handled in person at the relevant office; this website exists to help " +
+      "residents find the right office, the right documents, and the right hours before they visit."
+    ],
+    news: [
+      {
+        date: "14 March 2026",
+        title: "Krunmere Public Library extends Saturday hours for spring term",
+        body: "Starting this month, the Krunmere Public Library will remain open until 18:00 on " +
+              "Saturdays to accommodate students preparing for spring examinations. Residents and " +
+              "workers registering for a library card are encouraged to visit earlier in the day to " +
+              "avoid the after-school rush."
+      },
+      {
+        date: "2 September 2026",
+        title: "Market Square resurfacing to begin after autumn fair",
+        body: "The town council has approved resurfacing works for the Market Square cobblestones, " +
+              "scheduled to begin the Monday following the autumn fair. Pedestrian access to the " +
+              "Register Office and the library will be maintained throughout the works via the " +
+              "Millrace Lane entrance."
+      }
+    ],
+    contact: {
+      officeName: "Krunmere Town Hall",
+      address: "4 Millrace Lane, Krunmere, on the Krun mere",
+      phone: "+00 000 000 000",
+      email: "info@krunmere.example"
+    },
+    footerNotice: "Research notice: This is a fictional website, part of a study of how AI " +
+      "systems retrieve public-sector information (the LAS project). The municipality of " +
+      "Krunmere does not exist; all information here is invented. Contact: github.com/rmorado."
+  };
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (key) {
+      if (key === "text") {
+        node.textContent = attrs[key];
+      } else if (key === "html") {
+        node.innerHTML = attrs[key];
+      } else {
+        node.setAttribute(key, attrs[key]);
+      }
+    });
+    (children || []).forEach(function (child) {
+      if (child) node.appendChild(child);
+    });
+    return node;
+  }
+
+  function buildHeader() {
+    var header = el("header", { class: "site-header" }, [
+      el("p", { class: "site-title", text: "Town of Krunmere" }),
+      el("p", { class: "site-subtitle", text: data.tagline })
+    ]);
+    return header;
+  }
+
+  function buildNav() {
+    var nav = el("nav", { class: "site-nav" });
+    data.nav.forEach(function (item) {
+      nav.appendChild(el("a", { href: item.href, text: item.label }));
+    });
+    return nav;
+  }
+
+  function buildMain() {
+    var main = el("main");
+
+    main.appendChild(el("h1", { text: "Welcome to Krunmere" }));
+
+    data.intro.forEach(function (para) {
+      main.appendChild(el("p", { text: para }));
+    });
+
+    var callout = el("div", { class: "callout" }, [
+      el("h2", { text: "Register for a Library Card" }),
+      el("p", { text: "Residents, workers, and students of Krunmere can register for a free " +
+        "library card at the Krunmere Public Library desk. Cards are issued the same day." }),
+      el("a", { class: "button-link", href: "library-card.html", text: "Library Card Registration →" })
+    ]);
+    main.appendChild(callout);
+
+    main.appendChild(el("h2", { text: "Town News" }));
+    var newsWrap = el("div", { class: "news-list" });
+    data.news.forEach(function (item) {
+      newsWrap.appendChild(el("div", { class: "news-item" }, [
+        el("div", { class: "news-date", text: item.date }),
+        el("h3", { text: item.title }),
+        el("p", { text: item.body })
+      ]));
+    });
+    main.appendChild(newsWrap);
+
+    main.appendChild(el("h2", { text: "Contact" }));
+    var address = el("address", {}, [
+      el("p", { text: data.contact.officeName }),
+      el("p", { text: data.contact.address }),
+      el("p", { text: "Telephone: " + data.contact.phone }),
+      el("p", { text: "Email: " + data.contact.email })
+    ]);
+    main.appendChild(address);
+
+    return main;
+  }
+
+  function buildFooter() {
+    return el("footer", { class: "site-footer" }, [
+      el("p", { text: data.footerNotice })
+    ]);
+  }
+
+  var app = document.getElementById("app");
+  app.appendChild(buildHeader());
+  app.appendChild(buildNav());
+  app.appendChild(buildMain());
+  app.appendChild(buildFooter());
+})();
+</script>
+</body>
+</html>
